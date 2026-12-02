@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMBA AI · Your Language. Your World.</title>
+<meta name="description" content="AMBA AI: a multilingual, voice-first assistant for African languages, starting with Tshivenḓa.">
+<meta name="theme-color" content="#1F5A47">
+<link rel="icon" href="amba-icon.png">
+<style>
+  /* Plain CSS only: this page must open on very old phones too. */
+  html, body { margin: 0; padding: 0; background: #F4F1EA; color: #1D2622; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.55; }
+  .band { background: #1F5A47; color: #fff; padding: 28px 22px 26px; border-bottom: 4px solid #C08A2B; }
+  .brand { display: block; font-family: Georgia, "Times New Roman", serif; font-size: 26px; letter-spacing: .01em; }
+  .pill { display: inline-block; margin-top: 8px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
+          border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 4px 10px; color: rgba(255,255,255,.9); }
+  .tag { margin: 18px 0 0; font-family: Georgia, "Times New Roman", serif; font-size: 22px; line-height: 1.25; }
+  .tag i { color: #F2CF86; }
+  main { max-width: 560px; margin: 0 auto; padding: 26px 22px 40px; }
+  .card { background: #fff; border: 1px solid #DCE3DE; border-radius: 16px; padding: 20px 20px 18px; }
+  .loading .card { text-align: center; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-weight: normal; font-size: 24px; line-height: 1.25; margin: 0 0 10px; color: #173F33; }
+  p { margin: 0 0 12px; }
+  .ve { color: #1F5A47; font-style: italic; }
+  .muted { color: #56635C; font-size: 14px; }
+  ul { margin: 0 0 14px; padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  .btn { display: inline-block; background: #1F5A47; color: #fff; text-decoration: none; border-radius: 12px;
+         padding: 12px 18px; font-weight: bold; margin-top: 4px; }
+  .link { color: #1F5A47; }
+  .foot { text-align: center; color: #56635C; font-size: 12px; margin-top: 22px; }
+  .dot { display: inline-block; width: 8px; height: 8px; margin: 0 3px; border-radius: 50%; background: #C08A2B; opacity: .35; }
+  #old { display: none; }
+</style>
+</head>
+<body class="loading">
+<div class="band">
+  <span class="brand">AMBA AI</span>
+  <span class="pill">Private beta</span>
+  <p class="tag">Your Language.<br><i>Your World.</i></p>
+</div>
+<main>
+  <div class="card" id="opening">
+    <p><span class="dot"></span><span class="dot"></span><span class="dot"></span></p>
+    <p class="muted">Opening your space…</p>
+    <noscript><p><a class="btn" href="https://amba-ai-beta.streamlit.app/">Open AMBA</a></p></noscript>
+  </div>
+  <div class="card" id="old">
+    <h1>Your browser needs an update to open AMBA</h1>
+    <p class="ve">Burausa yaṋu i ṱoḓa u khwiniswa uri i kone u vula AMBA.</p>
+    <p>AMBA uses features that this browser doesn't have yet, so the page can't load here. You can:</p>
+    <ul>
+      <li><b>Update your phone</b> (iPhone: Settings → General → Software Update). AMBA works on iOS 16.4 or newer.</li>
+      <li><b>Use Chrome on an Android phone</b>, kept up to date.</li>
+      <li><b>Use a computer</b> with an up-to-date Chrome, Edge, Firefox or Safari.</li>
+    </ul>
+    <p class="muted">We're exploring a lighter version of AMBA for older phones, because everyone deserves a doorway to knowledge.</p>
+    <p><a class="link" href="https://amba-ai-beta.streamlit.app/">Try opening AMBA anyway</a></p>
+  </div>
+  <p class="foot">Every language, a doorway to all knowledge.</p>
+</main>
+<script>
+// ES5 only. Checks for browser features AMBA's app framework needs; modern
+// browsers go straight to AMBA, older ones see the friendly message above.
+(function () {
+  var APP = "https://amba-ai-beta.streamlit.app/";
+  function supported() {
+    try {
+      new RegExp("(?<=a)b");                       // Safari 16.4+
+      if (typeof window.structuredClone !== "function") { return false; }
+      if (!Array.prototype.at || !Object.hasOwn) { return false; }
+      if (!window.CSS || !CSS.supports || !CSS.supports("selector(:has(a))")) { return false; }
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+  var params = window.location.search || "";
+  if (supported()) {
+    window.location.replace(APP + params);
+  } else {
+    document.getElementById("opening").style.display = "none";
+    document.getElementById("old").style.display = "block";
+    document.body.className = "";
+  }
+})();
+</script>
+</body>
+</html>
